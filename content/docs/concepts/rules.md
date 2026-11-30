@@ -272,7 +272,8 @@ rules allow, so it is never published as source text.
 ### What changed when
 
 Every entity also has a `changes` list read from git, one row per change
-to its values, newest first, and `last_changed`, its newest row:
+to its values, newest first, and `last_changed`, its newest row. Both are
+[built-in fields]({{< relref "docs/concepts/built-in-fields" >}}):
 
 | Field | Value |
 | --- | --- |

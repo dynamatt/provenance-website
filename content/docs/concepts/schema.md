@@ -51,11 +51,10 @@ declaring a `source:`; its fields are declared the same way. See
 Every field has a `name` and a `type`. Field names are lower-case
 `snake_case`, a letter then letters, digits and single underscores, such as
 `verified_by`, and must be unique within a type. A template reads a field by
-this name, `.verified_by`. `code_blocks` is taken: it is the list of
-fenced blocks every entity has for
-[conditions]({{< relref "docs/concepts/documents#what-a-condition-can-read" >}}),
-so neither a field nor a `reverse_name` can use it. The other field keys
-are:
+this name, `.verified_by`. Some names are taken by the
+[built-in fields]({{< relref "docs/concepts/built-in-fields" >}}) every entity has, such as `code_blocks` and
+`changes`, so neither a field nor a `reverse_name` can use them. The other
+field keys are:
 
 | Key | Applies to | Meaning |
 | --- | --- | --- |

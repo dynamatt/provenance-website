@@ -290,7 +290,10 @@ where:
 | `verified_by` | A reverse link: the entities that link to this one through that `reverse_name`. |
 | `id`, `type` | The entity's ID and its own type. `equals` compares the type exactly; `is_a` includes the types extending it. |
 | `code_blocks` | The entity's fenced code blocks, a list with one row per block (see [Other fenced blocks](#other-fenced-blocks)). |
+| `changes`, `last_changed` | The entity's changes in git (see [What changed when]({{< relref "docs/concepts/rules#what-changed-when" >}})). |
 | `^execution_date` | Inside a sub-query (below), a field of the entity around it. `^^` reads two levels out. |
+
+[Built-in fields]({{< relref "docs/concepts/built-in-fields" >}}) lists every name Provenance gives an entity itself.
 
 `from: any` selects every entity type. A type in `from:` stands for itself
 and every type
