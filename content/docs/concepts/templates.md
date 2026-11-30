@@ -37,7 +37,8 @@ link or a list row's sub-field by its name in the schema: `verified_by` is
 clash with a field: a type may declare `title`, `resolved` or `file` like
 any other field. An entity's title is not a key: it is the value of the
 field its type marks [`title: true`]({{< relref "docs/concepts/schema#entity-types" >}}),
-which the `title` function gives, `{{title .}}`.
+which the `title` function gives, `{{title .}}`. [Built-in fields]({{< relref "docs/concepts/built-in-fields" >}})
+lists every key Provenance adds, with the names conditions and formulas read.
 
 | Accessor | Value |
 | --- | --- |
