@@ -19,5 +19,6 @@ Read about [entities and links]({{< relref "docs/concepts/entities-and-links" >}
 [exporting the DHF]({{< relref "docs/concepts/exporting" >}}),
 [reviewing changes]({{< relref "docs/concepts/reviewing-changes" >}}),
 [templates]({{< relref "docs/concepts/templates" >}}),
-[styling the export]({{< relref "docs/concepts/styling" >}}) and the
+[styling the export]({{< relref "docs/concepts/styling" >}}),
+[verifying a binary]({{< relref "docs/concepts/verifying-a-binary" >}}) and the
 role of [Git in the audit trail]({{< relref "docs/concepts/git-and-audit-trail" >}}).

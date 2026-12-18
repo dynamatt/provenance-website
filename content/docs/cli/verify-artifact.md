@@ -5,21 +5,27 @@ description: "Check a binary against the published release manifest"
 weight: 190
 ---
 
-> **Not yet implemented.** In the current build this command prints
-> `verify artifact: not implemented yet` and exits with code 2.
-
 ## Usage
 
 ```text
 provenance verify artifact [flags]
 ```
 
-Hash a binary's raw bytes — this binary if `--path` is not given, or any file, such as an independently rebuilt candidate — and check it against the published release manifest. The file being checked is only read, never executed.
+Hash a binary's raw bytes — this binary if `--path` is not given, or any file, such as an independently rebuilt candidate — and check it against its release's manifest, SHA256SUMS, whose signature is checked first. The file being checked is only read, never executed, and sha256sum -c and minisign -V repeat the check.
 
-Exit codes: 0 hash matches, 1 mismatch, 2 tool or usage error.
+The manifest and its signature, SHA256SUMS.minisig, are downloaded from the release this binary is (`--release` names another). With no network, give them with `--manifest` (the signature is read beside it, or from `--signature`).
+
+The signature must be by a release key built into this binary, or by the key `--key` gives, a minisign public key or the file holding one. An auditor who doesn't trust the binary passes the key published on the website and in the source repository.
+
+Exit codes: 0 hash listed in a correctly signed manifest; 1 not listed, a bad, missing or untrusted signature, a manifest of another release, or a development build; 2 tool or usage error, such as a download that failed.
 
 ## Flags
 
 | Flag | Default | Description |
 | --- | --- | --- |
+| `--json` | — | emit machine-readable JSON |
+| `--key key` | — | the release key to trust instead of those built in: a minisign public key, or its file |
+| `--manifest file` | — | a release's SHA256SUMS file, instead of downloading it |
 | `--path file` | — | file to check instead of the running binary |
+| `--release version` | — | the release version to check against (default: this binary's) |
+| `--signature file` | — | with --manifest, its signature file (default: the manifest's path with .minisig) |
