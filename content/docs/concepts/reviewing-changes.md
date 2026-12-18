@@ -40,21 +40,27 @@ A ref is anything git resolves: a branch, a tag, a commit, `HEAD~2`,
 rules and templates; nothing is checked out, and the working tree is left
 alone.
 
-`--scope` limits the comparison to the entities an entity file or query
-file selects, as it limits an
+`--scope` limits the comparison to the entities an entity (by ID or file)
+or query file selects, as it limits an
 [export]({{< relref "docs/concepts/exporting" >}}). It is resolved at each
 side, and an entity in either side's scope is compared.
 
 ## What counts as a change
 
-Records are matched by ID, whatever file holds them:
+Records are matched by
+[identity]({{< relref "docs/concepts/identity-and-renaming" >}}), whatever
+folder holds them:
 
 | Change | When |
 | --- | --- |
-| added | Only the later side has the ID |
+| added | Only the later side has the entity |
 | removed | Only the earlier side has it |
+| renamed | Both have it, with different IDs: `REQ-0010  Requirement  renamed from REQ-0003` |
 | retyped | Both have it, with different types |
 | changed | Both have it, and a value differs |
+
+A link is compared as its target's identity, so renaming an ID changes
+only the renamed entity, not the entities linking to it.
 
 Values are compared as the schema types them, so a change of formatting
 alone is no change: reordering a file's keys, quoting a value, rewrapping
