@@ -11,6 +11,27 @@ represented as entities in the project repository. Entities are plain-text
 files with structured metadata, so their content can be reviewed and changed
 through the same version-control workflow as other project artifacts.
 
+### Ignoring folders
+
+Any Markdown file whose frontmatter has an `id` and a `type` is an entity,
+wherever it is. To keep Provenance out of a folder, such as drafts or notes
+that are not part of the design history file, list it under `ignore` in the
+repository's `.component` file:
+
+```yaml
+code: NEURO
+name: Neurostimulator
+ignore:
+  - drafts
+  - docs/archive
+```
+
+Each folder is written from the repository root with forward slashes. An
+ignored folder, and every folder inside it, is never read: `validate`,
+`export`, `fmt`, `diff` and `verify` find no entities there, report no
+problems there, and a commit's changes to it are not changes to any entity.
+A path outside the repository stops every command with exit code 2.
+
 ## Schemas
 
 Schemas define the fields and entity types a project uses. The product's
