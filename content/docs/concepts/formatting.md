@@ -61,6 +61,14 @@ keeps the author's line breaks. The value gains newlines where it had
 spaces, and Markdown renders a line break inside a paragraph as a space, so
 the paragraph reads the same.
 
+## File names
+
+`fmt` also names each entity file by its entity's identity, twelve hex
+digits: a new file by its contents, a committed one such as `REQ-0005.md`
+by the hash of its name, so its identity and history don't change. Each
+rename prints as `REQ/REQ-0005.md → REQ/2b54afe2cb3f.md`. See
+[Identity and renaming]({{< relref "docs/concepts/identity-and-renaming#naming-files-with-fmt" >}}).
+
 ## Running fmt
 
 ```bash

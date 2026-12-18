@@ -216,7 +216,7 @@ file and a CSV row:
 
 | Accessor | Markdown entity | CSV row |
 | --- | --- | --- |
-| `.File.Path` | `REQ/REQ-0001.md` | `data/complaints.csv` |
+| `.File.Path` | `REQ/3f9a1c07b2e4.md` | `data/complaints.csv` |
 | `.File.Line` | The line of its `id:` | The row's line |
 
 ```go-html-template

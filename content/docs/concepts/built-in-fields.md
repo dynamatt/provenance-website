@@ -31,6 +31,7 @@ or `body` either: those are the entity's own keys.
 | Name | Where | Meaning |
 | --- | --- | --- |
 | `body` | A value of `changes[].fields` | The change edited the Markdown body |
+| `id` | A value of `changes[].fields` | The change renamed the entity's ID; its history continues ([Identity and renaming]({{< relref "docs/concepts/identity-and-renaming" >}})) |
 | `added`, `changed` | Values of `changes[].kind` | The change that added the entity, and every later one |
 
 ## Not field names

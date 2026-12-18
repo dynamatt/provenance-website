@@ -15,7 +15,7 @@ describes how to change the way the site looks. The
 By default an export contains every entity. `--scope` limits it to part of
 the repository, in one of two ways.
 
-**An entity file.** The export contains the entity and everything it pulls
+**An entity, by its ID or its file.** The export contains the entity and everything it pulls
 in: the entities it embeds with `![[ID]]`, the results of its
 [query blocks]({{< relref "docs/concepts/documents" >}}), and the same for
 each entity shown in full inside it. The entity becomes the site's main
@@ -23,7 +23,7 @@ page, rendered through its own template. Pointed at a document, this
 exports that document:
 
 ```bash
-provenance export website --scope DOC/DOC-0001.md --out _doc
+provenance export website --scope DOC-0001 --out _doc
 ```
 
 `_doc/index.html` is then the requirements specification, and only the

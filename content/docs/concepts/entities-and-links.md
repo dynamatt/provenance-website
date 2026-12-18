@@ -11,6 +11,11 @@ represented as entities in the project repository. Entities are plain-text
 files with structured metadata, so their content can be reviewed and changed
 through the same version-control workflow as other project artifacts.
 
+Each entity file is named by the entity's identity, twelve hex digits such
+as `REQ/3f9a1c07b2e4.md`, which stays the same when its ID is renamed.
+`provenance new Requirement` writes a new one. See
+[Identity and renaming]({{< relref "docs/concepts/identity-and-renaming" >}}).
+
 ### Ignoring folders
 
 Any Markdown file whose frontmatter has an `id` and a `type` is an entity,

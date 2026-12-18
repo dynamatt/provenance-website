@@ -16,7 +16,7 @@ provenance export <format> [flags]
 
 Run the exporter for format: website, pdf, docx, or a project-added exporter.
 
-`--scope` takes a path to a standalone query file (a YAML from/where document) or to an entity file. Pointed at a Document entity, export renders that Document through its own template rather than the generic per-type rendering of its scoped entities.
+`--scope` takes a path to a standalone query file (a YAML from/where document) or to an entity file, or an entity's ID. Pointed at a Document entity, export renders that Document through its own template rather than the generic per-type rendering of its scoped entities.
 
 `--out` defaults to `./_site`. A non-empty output folder is only cleared if it contains a `.provenance-export` marker written by a previous export; otherwise export refuses, so it can never delete a folder it did not create.
 
@@ -27,4 +27,4 @@ Exit codes: 0 output written, 2 anything else. Export never returns 1 — judgin
 | Flag | Default | Description |
 | --- | --- | --- |
 | `--out path` | `_site` | output folder path |
-| `--scope path` | — | path to a query file or entity file that limits what is exported |
+| `--scope path` | — | path to a query file or entity file, or an entity ID, that limits what is exported |

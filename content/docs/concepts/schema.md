@@ -44,6 +44,12 @@ fields:
     required: true
 ```
 
+Its entities' IDs are the prefix, a hyphen and a number, `REQ-0001`. A type
+whose entities people name, such as severity levels, says `ids: manual`
+instead of an `id_prefix`, and its IDs are lower-case names such as
+`critical`; see
+[Manual IDs]({{< relref "docs/concepts/identity-and-renaming#manual-ids" >}}).
+
 A type can instead read its entities from a CSV file, one per row, by
 declaring a `source:`; its fields are declared the same way. See
 [Importing data]({{< relref "docs/concepts/importing-data" >}}).
@@ -424,7 +430,7 @@ rows.
 ```yaml
 # schema/SeverityLevel.yaml
 type: SeverityLevel
-id_prefix: SEV
+ids: manual
 pages: false
 fields:
   - name: label
@@ -458,6 +464,8 @@ schema cannot be read, for example when:
 - a type declares a field the type it extends already has;
 - an abstract type has an `id_prefix` or a `source:`, or `abstract` is
   not `true` or `false`;
+- `ids` is not `auto` or `manual`, or a type with manual IDs has an
+  `id_prefix` or a `source:`;
 - a query field has no `of:`, is in a list's rows, or is on a type with a
   `source:`.
 
@@ -469,7 +477,7 @@ reports each of them at its file and line:
 - a link `target` that names no declared type;
 - a formula that doesn't parse, names a field that doesn't exist, or
   depends on itself;
-- a type without an `id_prefix`, or two types sharing one other than
+- a type without an `id_prefix` or `ids: manual`, or two types sharing one other than
   down one [chain of types](#ids);
 - and, as warnings, an enum or record nothing uses, and an entity type
   with no entities and no links to or from it.
@@ -479,4 +487,4 @@ the type doesn't declare, values of the wrong type or outside their enum,
 calculated fields written in the file, unknown sub-fields in list rows,
 entities of an [abstract type](#abstract-types), [query fields](#query-fields)
 whose query can't run (`schema/query`, at its line in the query), and IDs that aren't the type's `id_prefix`, a hyphen and at least four
-digits.
+digits, or, for manual IDs, a lower-case name.
