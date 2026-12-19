@@ -49,9 +49,8 @@ into the binary, and finds the hash. It never runs the file it checks.
 
 A binary checking itself proves less than it seems: a tampered binary can
 carry a tampered key. An auditor who wants an independent check keeps the
-release's public key, from the
-[repository](https://github.com/dynamatt/provenance/tree/main/internal/artifact/keys)
-at the release's tag, and passes it with `--key`, or uses the tools below.
+release's public key, from [Release keys](#release-keys) below, and passes
+it with `--key`, or uses the tools below.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -71,7 +70,7 @@ sha256sum -c SHA256SUMS --ignore-missing
 ```
 
 ```bash
-minisign -Vm SHA256SUMS -P <release public key>
+minisign -Vm SHA256SUMS -P RWRFuN2o1NalOKsOZJmNVGIrHB3xJ1PBvnfi5tkRxsOpR4C+IV1ISYMk
 ```
 
 minisign prints the trusted comment, `provenance <version> SHA256SUMS`:
@@ -83,6 +82,21 @@ gh attestation verify provenance-linux-amd64 --repo dynamatt/provenance
 ```
 
 ## Release keys
+
+| Key ID | Public key (`minisign -P`) | Signs |
+| --- | --- | --- |
+| `38A5D6D4A8DDB845` | `RWRFuN2o1NalOKsOZJmNVGIrHB3xJ1PBvnfi5tkRxsOpR4C+IV1ISYMk` | The first signed release onwards |
+
+The same key is built into the binary and kept in the
+[repository](https://github.com/dynamatt/provenance/tree/main/internal/artifact/keys)
+as `38A5D6D4A8DDB845.pub`. Copies published in separate places let you
+check them against each other: if they differ, don't trust either. Save it
+as a minisign public key file to pass with `--key` or `minisign -p`:
+
+```text
+untrusted comment: provenance release key 38A5D6D4A8DDB845
+RWRFuN2o1NalOKsOZJmNVGIrHB3xJ1PBvnfi5tkRxsOpR4C+IV1ISYMk
+```
 
 Release keys sign releases only, never design records; they are not
 people's keys. The private key is held by the release workflow, in a
