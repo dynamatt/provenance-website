@@ -31,6 +31,10 @@ chmod +x provenance-linux-amd64
 A binary whose hash doesn't match is not the one that was published: don't
 run it.
 
+From the first signed release on, the manifest is signed too, and the binary
+can check itself against it: see
+[verifying a binary]({{< relref "docs/concepts/verifying-a-binary" >}}).
+
 Each release has a binary for three platforms, and each one is run on its
 own platform before the release is published:
 
