@@ -33,7 +33,7 @@ are part of the planned command surface: in the current build they print
 | [`sign verify`]({{< relref "sign-verify.md" >}}) | Check signature records against the content they sign | `--all`, `--commit`, `--json`, `--scope` | Not yet implemented |
 | [`validate`]({{< relref "validate.md" >}}) | Run the rule engine and report every violation | `--output`, `--path` | Available |
 | [`verify`]({{< relref "verify.md" >}}) | Verify binary artifacts and repository content hashes | — | — |
-| [`verify artifact`]({{< relref "verify-artifact.md" >}}) | Check a binary against the published release manifest | `--path` | Not yet implemented |
+| [`verify artifact`]({{< relref "verify-artifact.md" >}}) | Check a binary against the published release manifest | `--json`, `--key`, `--manifest`, `--path`, `--release`, `--signature` | Available |
 | [`verify content`]({{< relref "verify-content.md" >}}) | Compute the whole-repository content hash | `--commit`, `--expected` | Available |
 | [`version`]({{< relref "version.md" >}}) | Print the tool version, source commit and Go toolchain | — | Available |
 
