@@ -19,11 +19,16 @@ can help establish that content matches a particular state; by itself, it
 does not establish who approved a change, whether a process was followed, or
 that a system is compliant.
 
+[Signatures]({{< relref "docs/concepts/signing" >}}) add who approved which
+content, when and with what meaning, and a project's rules can require that
+every commit is signed.
+
 ## Shared responsibility
 
 Teams must define and validate how repository permissions, reviews, releases,
 backups, and electronic records fit their own quality system. Product
 capabilities and validation guidance are pre-release and may change as
-development progresses.
+development progresses. [Compliance responsibilities]({{< relref "docs/concepts/compliance-responsibilities" >}})
+lists what signing asks of the organisation.
 
 capabilities and validation guidance are pre-release and may change as

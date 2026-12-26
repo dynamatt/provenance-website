@@ -30,6 +30,7 @@ never commits, because the first commit is a record with your name on it.
 | `VAL/` | Validation Evidence | How the device was shown to meet its users' needs |
 | `ECO/` | Change Request | Design changes and what they affect |
 | `REF/` | Reference | Standards and other external documents |
+| `PER/` | Person | Who signs: people, automated agents and the git host, with their keys and roles |
 | `DOC/` | Document | Documents assembled from the records with query blocks |
 
 Each entity in the starter is titled "Example" and shows how one record
@@ -40,6 +41,17 @@ you add them.
 `rules/` holds the checks a design review makes: a requirement with no
 verification, a protocol that verifies nothing, an unacceptable risk with no
 risk-benefit analysis, among others. `provenance validate` runs them all.
+
+Four of them are about [signatures]({{< relref "docs/concepts/signing" >}}):
+
+| Rule | Reports |
+| --- | --- |
+| `approval-signed` | A record whose status says approved that nobody has signed so |
+| `removal-signed` | A signed record removed without approval |
+| `signed-commit-in-history` | A signature whose commit a squash or rebase removed |
+| `commit-signed` | A commit not signed by an approved signer, once `.component` says where signed history starts |
+
+A project that doesn't sign its approvals deletes `approval-signed`.
 
 ## Clause citations
 

@@ -89,6 +89,9 @@ git add -A && git commit -m "Start the design history file"
 describes what the starter holds and how to adapt it, and how to switch on
 its CI gate.
 
+Setting a record's status to approved needs a signature:
+[Signing]({{< relref "docs/concepts/signing" >}}) sets that up.
+
 To see the site, export it and open `_site/index.html`:
 
 ```bash
