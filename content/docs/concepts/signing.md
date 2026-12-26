@@ -267,6 +267,11 @@ A merge or edit made on a git host's website is signed with the host's own
 key: give the host a signer record. Its signature shows the host made the
 commit, not who asked for it.
 
+A host may publish several keys in one block, as
+[GitHub does](https://github.com/web-flow.gpg). Register each as a row of its
+own: import the block into `gpg`, then `gpg --armor --export <fingerprint>`
+writes one.
+
 ## Merging
 
 | Merged by | Approvals | Signed commits | Starter's `signed-commit-in-history` |
