@@ -44,7 +44,7 @@ Formulas are written as in a spreadsheet:
 | Numbers, text, truth values | `2.5`, `"high"` (write `""` for a quote inside text), `TRUE`, `FALSE` |
 | Logic | `IF(condition, then, else)`, `AND(…)`, `OR(…)`, `NOT(x)` |
 | Blank test | `ISBLANK(x)` |
-| Aggregates | `MAX(…)`, `MIN(…)`, `SUM(…)`, `COUNT(…)`, `AVG(…)` |
+| Aggregates | `MAX(…)`, `MIN(…)`, `SUM(…)`, `COUNT(…)`, `COUNTUNIQUE(…)`, `AVG(…)` |
 
 Function names, `TRUE` and `FALSE` can be written in any case, and a
 leading `=` is allowed.
@@ -59,6 +59,7 @@ leading `=` is allowed.
 | `failure_modes[].severity.score` | A field of the entity each row links to. |
 | `mitigated_by.order` | A field of every entity linked through a link with `cardinality: many`. |
 | `verified_by` | The entities linking to this one through a reverse link. |
+| `signatures[meaning = "approved", role = "quality"].signer` | That field of the rows that pass every test in the brackets. |
 | `readings` | Every value of a list that holds plain values. |
 
 A calculated field can read other calculated fields, including on linked
@@ -91,7 +92,9 @@ spreadsheet, which treats a blank cell as `0`:
   result is blank.
 - `COUNT` counts every value that is not blank, numbers or not, so
   `COUNT(verified_by)` is the number of verification protocols.
-- With no values, `SUM` and `COUNT` are `0`; `MAX`, `MIN` and `AVG` are
+- `COUNTUNIQUE` counts different values, so
+  `COUNTUNIQUE(signatures[].signer)` counts people, not signatures.
+- With no values, `SUM`, `COUNT` and `COUNTUNIQUE` are `0`; `MAX`, `MIN` and `AVG` are
   blank.
 - Every row, list item and linked entity counts once, so two failure modes
   both rated 15 add up to 30.
