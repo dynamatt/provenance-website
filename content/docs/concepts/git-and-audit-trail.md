@@ -30,5 +30,3 @@ backups, and electronic records fit their own quality system. Product
 capabilities and validation guidance are pre-release and may change as
 development progresses. [Compliance responsibilities]({{< relref "docs/concepts/compliance-responsibilities" >}})
 lists what signing asks of the organisation.
-
-capabilities and validation guidance are pre-release and may change as

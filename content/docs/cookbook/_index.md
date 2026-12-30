@@ -5,8 +5,8 @@ description: "Recipes for patterns teams commonly need, built from Provenance's 
 
 Each recipe solves one common need with the parts Provenance already has:
 a schema type, links, query blocks and templates. A recipe is a pattern,
-not a built-in feature. Copy it into your repository and adapt it. Each
-one is implemented in the
+not a built-in feature. Copy it into your repository and adapt it. All
+but the last are implemented in the
 [example repository](https://github.com/dynamatt/provenance-example), so
 you can export it and see the result.
 
@@ -24,3 +24,6 @@ you can export it and see the result.
   reported when its protocol changes after it was run, until it is run
   again or the change is justified, and protocols approved after every
   change to what they test.
+- [Check signatures without Provenance]({{< relref "docs/cookbook/signatures-without-provenance" >}}):
+  a short Python program that checks every signature in a repository, for
+  an auditor or for a time when Provenance is gone.

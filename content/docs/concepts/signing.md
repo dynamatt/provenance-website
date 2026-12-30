@@ -57,6 +57,7 @@ signer:
   meanings: SignatureMeaning
   approved_by: {role: quality, meaning: approved}
   configuration_approved_by: {role: configuration, meaning: approved}
+  signs: […]   # what each role signs, below
 ```
 
 | Key | Names |
@@ -66,6 +67,7 @@ signer:
 | `meanings` | The enum of what a signature can mean |
 | `approved_by` | The role and meaning that approve a signer's record |
 | `configuration_approved_by` | The role and meaning that approve `.component`, `schema/`, `rules/` and `templates/` |
+| `signs` | Optional: [what each role signs](#what-each-role-signs) |
 
 The names of the fields, roles and meanings are yours. A signer can be a
 person, an automated agent or a git host: give the last two a role that
@@ -76,46 +78,252 @@ A signer's keys and roles count only once their record is approved. Editing
 the record changes nothing until it is approved again, so nobody can give
 themselves a role.
 
-## Set up
+### What each role signs
 
-1. **Name a timestamp authority** in `.component`. It dates each signature,
-   so nobody can backdate one, and is sent only a hash. Several public ones
-   are free; ask yours for its root certificate.
+`signs:` says which records each role signs, and when, so nobody signs what
+isn't theirs or what doesn't need it. Each row is a role, a meaning and a
+[query]({{< relref "docs/concepts/rules" >}}). It goes under `signer:`:
 
-   ```yaml
-   timestamp:
-     url: https://timestamp.example.com
-     roots: |
-       -----BEGIN CERTIFICATE-----
-       …
-       -----END CERTIFICATE-----
-   ```
+```yaml
+  signs:
+    # Quality approves any record that has no such approval yet.
+    - role: quality
+      meaning: approved
+      from: any
+      where:
+        field: signatures
+        where:
+          - {field: role, operator: equals, value: quality}
+          - {field: meaning, operator: equals, value: approved}
+          - {field: commit_in_history, operator: equals, value: true}
+        aggregation: {type: count}
+        operator: less_than
+        value: 1
+    # Engineering reviews requirements and designs, at any time.
+    - role: engineering
+      meaning: reviewed
+      from: [Requirement, Design]
+```
 
-2. **Make a key**, and add the public half it prints to your signer record.
+| `sign` is asked to | It |
+| --- | --- |
+| sign a record a row selects | signs it |
+| sign one by name that no row selects | refuses, and says why |
+| sign what changed, and no row selects some of it | leaves those out, and lists them |
 
-   ```bash
-   provenance sign keygen
-   ```
+An edit clears a record's signatures, so an approved record can be approved
+again once it changes. Without `signs:`, any role signs any record.
 
-3. **Commit, then sign your own record.** The first signature founds the
-   ledger, and is the only one that approves its own signer.
+This guides signers before they sign. What a record needs to be approved is
+still [its own formula](#approved-means-signed), so a signature in the wrong
+role approves nothing.
 
-   ```bash
-   provenance sign PER-0001 --meaning approved --role quality
-   ```
+### See the roles
 
-4. **Approve the configuration**, then commit `.signatures/`.
+`provenance sign roles` lists what `--role` and `--meaning` can be in this
+repository:
 
-   ```bash
-   provenance sign --configuration
-   ```
+```text
+quality
+  held by: Alex Lee (PER-0001)
+  approved: any entity, when the where: at schema/Person.yaml:19 holds
 
-5. **Keep a copy of the founding entry's hash outside the repository.**
-   `validate` prints it, and every exported page names it. Someone who
-   replaced the whole ledger with another would have a different one.
+configuration
+  held by: Alex Lee (PER-0001)
+  approved: the configuration (sign --configuration)
 
-To add a signer, commit their record and have someone in the `approved_by`
-role sign it.
+engineering
+  held by: nobody approved yet
+  reviewed: Requirement, Design
+
+automation
+  held by: nobody approved yet
+  signs nothing
+```
+
+## Set up a repository for signing
+
+Done once, by the first signer. Here that is Alex Lee, `PER-0001`, who holds
+the roles `quality` and `configuration`.
+
+**1. Name a timestamp authority** in `.component`. It dates each signature,
+so nobody can backdate one, and is sent only a hash. Several public ones are
+free; ask yours for its root certificate.
+
+```yaml
+# .component (extract)
+timestamp:
+  url: https://timestamp.example.com
+  roots: |
+    -----BEGIN CERTIFICATE-----
+    …
+    -----END CERTIFICATE-----
+```
+
+**2. Make a key.** It asks for a new passphrase twice.
+
+```bash
+provenance sign keygen
+```
+
+```text
+wrote /home/alex/.config/provenance/keys/191c2aa4e880b654.json
+add this public key to the approval keys of your signer entity:
+ed25519:9Z+I3MIL9uRfdSwql2kRFyeSOGOXCTGfXKY6CLz1GO0=
+```
+
+The file holds the locked private key and stays on Alex's computer. Only the
+last line goes in the repository.
+
+**3. Add the public key to your record**, and commit it with `.component`.
+
+```yaml {hl_lines=["9-10"]}
+# PER/922f774a096e.md
+---
+id: PER-0001
+type: Person
+name: Alex Lee
+roles:
+  - quality
+  - configuration
+approval_keys:
+  - key: ed25519:9Z+I3MIL9uRfdSwql2kRFyeSOGOXCTGfXKY6CLz1GO0=
+---
+```
+
+**4. Sign your own record.** This first signature, the *founding entry*,
+starts the ledger. Nobody is approved yet, so it is the only time someone
+not yet approved can sign.
+
+```bash
+provenance sign PER-0001 --meaning approved --role quality
+```
+
+```text
+Alex Lee (PER-0001) signs 1 item of commit 0c5a081
+as approved, in the role quality
+
+PER-0001  Person  Alex Lee
+  never signed before; whole:
+  | ---
+  | id: PER-0001
+  | type: Person
+  | name: Alex Lee
+  | roles:
+  |   - quality
+  |   - configuration
+  | approval_keys:
+  |   - key: ed25519:9Z+I3MIL9uRfdSwql2kRFyeSOGOXCTGfXKY6CLz1GO0=
+  | ---
+
+Passphrase, to sign:
+signed: .signatures/aaff6776746af8885edb2b5d915a709da20390aa5da1408321660fe6a85ff5be.json
+commit it for the signature to count for everyone
+```
+
+**5. Approve the configuration**, then commit `.signatures/`.
+
+```bash
+provenance sign --configuration
+```
+
+```text
+Alex Lee (PER-0001) signs 1 item of commit 0c5a081
+as approved, in the role configuration
+
+the configuration, never approved before; read each of its 30 files:
+  .component
+  rules/approval-signed.yaml
+  …
+  schema/Person.yaml
+
+Passphrase, to sign:
+signed: .signatures/86b2f715adcda08686097831f846bbba92b26cf5820879bcc176432befc31d60.json
+commit it for the signature to count for everyone
+```
+
+**6. Keep a copy of the founding entry's hash outside the repository.**
+`validate` prints it, and every exported page names it. Someone who replaced
+the whole ledger with another would have a different one.
+
+```text
+signatures: founded by entry aaff6776746af8885edb2b5d915a709da20390aa5da1408321660fe6a85ff5be, Alex Lee (PER-0001)
+0 errors, 0 warnings
+```
+
+## Add a signer
+
+From here on, a new signer is approved by someone else: a person already in
+the `approved_by` role, here `quality`. Sam Okafor joins as an engineer:
+
+| Step | By | Do |
+| --- | --- | --- |
+| 1 | Sam | Runs `provenance sign keygen`, and keeps the key file |
+| 2 | Sam | Adds a record with the public key it printed, below, and commits it |
+| 3 | Alex | Checks with Sam that the key is theirs, then approves the record |
+| 4 | Alex | Commits `.signatures/` |
+
+```yaml
+# PER/66b0c7472a25.md
+---
+id: PER-0002
+type: Person
+name: Sam Okafor
+roles:
+  - engineering
+approval_keys:
+  - key: ed25519:Uq2HGqPpCZiomEsSGRmsYuHXFbCxG0mXZCXszyt+QbI=
+---
+```
+
+Until step 3, Sam can't sign:
+
+```text
+sign: PER-0002 is not an approved signer yet: someone in the role quality approves them with provenance sign PER-0002 --meaning approved --role quality
+```
+
+Alex runs that command, and sees Sam's roles and key before signing:
+
+```text
+Alex Lee (PER-0001) signs 1 item of commit d8ada68
+as approved, in the role quality
+
+PER-0002  Person  Sam Okafor
+  never signed before; whole:
+  | ---
+  | id: PER-0002
+  | type: Person
+  | name: Sam Okafor
+  | roles:
+  |   - engineering
+  | approval_keys:
+  |   - key: ed25519:Uq2HGqPpCZiomEsSGRmsYuHXFbCxG0mXZCXszyt+QbI=
+  | ---
+
+Passphrase, to sign:
+signed: .signatures/977ac4e907c1c7b95fe9d10f55f22b8571787b380369856207f6979df5961c86.json
+commit it for the signature to count for everyone
+```
+
+A new role or key for an existing signer takes the same steps. Someone in
+the approving role can approve a change to their own record, which a project
+with one such person needs to replace a key. With two or more, a rule can
+require somebody else, for the first signer too:
+
+```yaml
+# rules/signer-approved-by-another.yaml
+severity: error
+message: "nobody else has approved this signer's record"
+from: Person
+where:
+  field: signatures
+  where:
+    - {field: role, operator: equals, value: quality}
+    - {field: signer, operator: not_equals, value_of: ^id}
+  aggregation: {type: count}
+  operator: less_than
+  value: 1
+```
 
 ## Sign records
 
@@ -125,7 +333,6 @@ role sign it.
 | --- | --- |
 | Some records | `provenance sign REQ-0001 VER-0002 --meaning approved --role quality` |
 | What changed on this branch | `provenance sign --changed-since main --meaning approved --role quality` |
-| Everything | `provenance sign --all --meaning approved --role quality` |
 | A removal | `provenance sign --removed REQ-0009 --meaning approved --role quality` |
 | The configuration | `provenance sign --configuration` |
 
@@ -135,8 +342,8 @@ records, and each is then judged by itself: editing one leaves the rest
 signed.
 
 Approving a record can change a document that lists what is approved.
-`--all` and `--changed-since` leave such a document out and name it: commit,
-then sign it by itself.
+`--changed-since` leaves such a document out and names it: commit, then sign
+it by itself.
 
 To take an approval back, withdraw it. Its file stays, as the record that
 it was made:
@@ -193,28 +400,51 @@ where:
 
 ## Check signatures
 
-`provenance validate` checks every signature at the merge gate.
-`provenance sign verify` lists them:
+`provenance sign verify` lists every signature and what each covers:
 
 ```text
 97e13db6121b  2026-12-26T01:18:41Z  J. Alvarez (PER-0001)  approved as quality
   REQ-0001: counts
   VER-0001: content changed
+1 entries, 0 invalid
 ```
 
-| `validate` reports | Severity | When |
+### Signature states
+
+| State | Means | Do |
 | --- | --- | --- |
-| `signature/entry` | error | A signature file was edited, forged, or follows one that is gone |
+| `counts` | The content is what was signed | Nothing |
+| `counts, removed` | The removal was approved, and the record is gone | Nothing |
+| `content changed` | It was edited since it was signed | Sign it again, if it needs approval |
+| `removed` | The record is gone, and this signature isn't of its removal | Sign the removal, if your rules ask for it |
+| `withdrawn` | A later signature took this one back | Sign it again, if it needs approval |
+| `withdraws` | This is the later one, taking another back | Nothing |
+| `doesn't count` | Its signer couldn't make it. The reason is given: a role they didn't hold, a key not approved or revoked, or a record whose own signatures change what it shows | Have someone who can sign it |
+| `invalid` | The file was edited or forged, or follows one that is gone | Restore the file from git's history |
+
+Only `counts` puts a row in the record's `signatures`.
+
+### At the merge gate
+
+`provenance validate` checks every signature too. These are
+[built-in checks]({{< relref "docs/cli/validate#built-in-checks" >}}): every
+repository has them, and they can't be turned off.
+
+| Check | Severity | Reports |
+| --- | --- | --- |
+| `signature/entry` | error | A signature that is `invalid` |
+| `signature/not-counted` | warning | One that `doesn't count`, and why |
 | `signature/configuration-unapproved` | error | The configuration changed since it was approved, naming the files |
 | `signature/unsettled` | error | A record's own signatures change what it shows, so none can hold |
-| `signature/not-counted` | warning | A valid signature that doesn't count, and why, such as a role its signer didn't hold |
+| `schema/signs` | error | A row of `signs:` that can't be read |
+
+A record that is only unsigned breaks none of these. Whether it has to be
+signed is for [your rules](#approved-means-signed) to say.
 
 The exported site prints each signature's name, date and time, meaning and
-role on the pages it covers.
-
-You can check a ledger without Provenance too. The
-[design](https://github.com/dynamatt/provenance-ddf) (DES-0040) gives the
-format in full and a short program that needs only Python.
+role on the pages it covers. To check a repository's signatures with no part
+of Provenance, use the
+[Python program in the cookbook]({{< relref "docs/cookbook/signatures-without-provenance" >}}).
 
 ## Signed commits
 

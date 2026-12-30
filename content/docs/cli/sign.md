@@ -15,7 +15,9 @@ Record an electronic signature: who signed, when, what it means and in which rol
 
 What is about to be signed is listed first, with what changed in each entity since it was last signed. Then the signer's passphrase is asked for, every time, and the timestamp authority `.component` names is asked for the time; only a hash is sent to it. The signature is written to the ledger, `.signatures/`, as a new file for you to commit.
 
-`--changed-since` &lt;ref&gt; signs the entities whose content differs from it there, those removed since included, and `--all` signs every entity. `--removed` approves the removal of a signed entity. `--configuration` approves `.component`, `schema/`, `rules/` and `templates/`, in the role and with the meaning the schema gives. `--withdraw` &lt;entry&gt; withdraws an earlier signature, for the entities named or all it covers; its entry stays.
+`--changed-since` &lt;ref&gt; signs the entities whose content differs from it there, those removed since included. `--removed` approves the removal of a signed entity. `--configuration` approves `.component`, `schema/`, `rules/` and `templates/`, in the role and with the meaning the schema gives. `--withdraw` &lt;entry&gt; withdraws an earlier signature, for the entities named or all it covers; its entry stays.
+
+The schema can say which entities each role signs, and when. An entity named that it doesn't let the role sign is refused, and one `--changed-since` finds is left out, with the reason. provenance sign roles lists the project's roles and meanings.
 
 The signer is the one whose entity has the key's public half. The first signature in a project approves its own signer.
 
@@ -28,13 +30,13 @@ Exit codes: 0 signed; 1 refused, such as uncommitted changes, a role not held or
 | Command | Description |
 | --- | --- |
 | [`sign keygen`]({{< relref "sign-keygen.md" >}}) | Make a key to sign with, locked with a passphrase |
+| [`sign roles`]({{< relref "sign-roles.md" >}}) | List the roles and meanings to sign with, and who holds each role |
 | [`sign verify`]({{< relref "sign-verify.md" >}}) | Check every signature, and report what each covers |
 
 ## Flags
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--all` | — | sign every entity |
 | `--changed-since commit` | — | sign the entities changed since this branch, tag or commit |
 | `--configuration` | — | approve .component, schema/, rules/ and templates/ |
 | `--key file` | — | the key file to sign with |

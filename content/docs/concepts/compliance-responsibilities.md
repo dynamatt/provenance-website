@@ -36,7 +36,7 @@ monitoring the login provider.
 | Required check | The job that runs `validate` | A failing check blocks the merge |
 | Merge methods | Merge commits only | Keeps signed commits and the commits approvals were made on |
 | Force pushes and branch deletion | Blocked on main | History stays |
-| Changes to the workflow folder | Reviewed by a named owner | The gate itself is protected |
+| Changes to the CI configuration, such as `.github/workflows/` on GitHub | Reviewed by a named owner | The gate itself is protected |
 
 ## Templates
 

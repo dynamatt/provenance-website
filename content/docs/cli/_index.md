@@ -29,8 +29,9 @@ are part of the planned command surface: in the current build they print
 | [`release tag`]({{< relref "release-tag.md" >}}) | Run the release-tag gate and create the tag | — | Not yet implemented |
 | [`rename`]({{< relref "rename.md" >}}) | Rename an entity ID and rewrite every reference to it | `--against`, `--check`, `--include-csv`, `--include-text`, `--leave-ambiguous`, `--next`, `--skip-text` | Available |
 | [`serve`]({{< relref "serve.md" >}}) | Start the local browser editor, rule-violation viewer and reports viewer | — | Not yet implemented |
-| [`sign`]({{< relref "sign.md" >}}) | Sign entities, a removal or the project's configuration | `--all`, `--changed-since`, `--configuration`, `--key`, `--meaning`, `--removed`, `--role`, `--withdraw` | — |
+| [`sign`]({{< relref "sign.md" >}}) | Sign entities, a removal or the project's configuration | `--changed-since`, `--configuration`, `--key`, `--meaning`, `--removed`, `--role`, `--withdraw` | — |
 | [`sign keygen`]({{< relref "sign-keygen.md" >}}) | Make a key to sign with, locked with a passphrase | `--out` | Available |
+| [`sign roles`]({{< relref "sign-roles.md" >}}) | List the roles and meanings to sign with, and who holds each role | — | Available |
 | [`sign verify`]({{< relref "sign-verify.md" >}}) | Check every signature, and report what each covers | `--json` | Available |
 | [`validate`]({{< relref "validate.md" >}}) | Run the rule engine and report every violation | `--commits-from`, `--output`, `--path` | Available |
 | [`verify`]({{< relref "verify.md" >}}) | Verify binary artifacts and repository content hashes | — | — |
