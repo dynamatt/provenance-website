@@ -69,9 +69,7 @@ signer:
 | `configuration_approved_by` | The role and meaning that approve `.component`, `schema/`, `rules/` and `templates/` |
 | `signs` | Optional: [what each role signs](#what-each-role-signs) |
 
-The names of the fields, roles and meanings are yours. A signer can be a
-person, an automated agent or a git host: give the last two a role that
-approves nothing. The [starter]({{< relref "docs/concepts/starter-templates" >}})
+The names of the fields, roles and meanings are yours. The [starter]({{< relref "docs/concepts/starter-templates" >}})
 includes a `Person` type set up this way.
 
 A signer's keys and roles count only once their record is approved. Editing
@@ -501,6 +499,25 @@ A host may publish several keys in one block, as
 [GitHub does](https://github.com/web-flow.gpg). Register each as a row of its
 own: import the block into `gpg`, then `gpg --armor --export <fingerprint>`
 writes one.
+
+### AI agents
+
+An agent needs a signer record only when it signs with a key that is nobody's
+in the project:
+
+| The agent runs | Commits are signed with | Signer record |
+| --- | --- | --- |
+| On someone's own computer | That person's commit key, as git is set up there | The person's, which exists already |
+| In a cloud service that signs its commits | The service's key, the same for everyone who uses it | One for the service, as for a git host, with a role that approves nothing |
+| In a cloud service that doesn't | None, so `commit-signed` reports them | None: sign the commits yourself before merging |
+
+So people never share a key, and each person's agent needs no record of its
+own. A person answers for what an agent commits with their key. A service's
+key shows only that the service made the commit, for whichever of its users:
+who may push to the repository is still for the git host to control.
+
+Never give an agent an approval key or its passphrase. Approving is a person's
+decision.
 
 ## Merging
 
