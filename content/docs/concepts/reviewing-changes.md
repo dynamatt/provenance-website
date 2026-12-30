@@ -83,7 +83,10 @@ compared too, and marked *derived*: a report whose scope grew because a
 requirement was approved shows as changed, though nobody edited it.
 
 Files that aren't records, such as the schema, rules, templates and
-images, are listed by path. Images are compared by their git object hash.
+images, are listed by path. For `.component`, the schema, the rules and the
+templates, whose approval is
+[one signature]({{< relref "docs/concepts/signing" >}}), the changed lines are
+shown too. Images are compared by their git object hash.
 
 ## The rendered diff
 

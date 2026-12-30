@@ -46,6 +46,7 @@
   .navlink-active { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
   .cta-primary { background: var(--accent); color: var(--paper); display: inline-block; }
   .cta-primary:hover { background: var(--accent-hover); }
+  .cta-ghost { color: var(--ink); }
   .cta-ghost:hover { background: var(--ink); color: var(--paper); }
   .card:hover { border-color: var(--ink); }
   .repocard:hover { border-color: var(--ink); }
@@ -104,6 +105,16 @@
   .compare-table td:not(:first-child) { color: var(--muted); }
   .compare-table td:last-child { background: var(--accent-tint); color: var(--ink); }
   .compare-table tr:last-child td { border-bottom: none; }
+
+  /* Numbered steps, side by side with an arrow between them */
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .flow li { position: relative; border: 1px solid var(--border); border-radius: 6px; background: var(--paper-raised); padding: 16px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .flow strong { display: block; margin-bottom: 6px; color: var(--ink); font-weight: 600; }
+  .flow li:not(:last-child)::after { content: "→"; content: "→" / ""; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); color: var(--accent); }
+  @media (max-width: 760px) {
+    .flow { grid-template-columns: 1fr; }
+    .flow li:not(:last-child)::after { content: "↓"; content: "↓" / ""; right: auto; left: 50%; top: auto; bottom: -25px; transform: translateX(-50%); }
+  }
 
   /* Compare marks: a badge before the cell's text. The second content
      declaration gives screen readers a word; browsers without the

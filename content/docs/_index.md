@@ -29,6 +29,8 @@ orientation, not a validated procedure or regulatory advice.
 - [Exporting the DHF]({{< relref "docs/concepts/exporting" >}}): scoped exports, provenance on every page, images and captions.
 - [Templates]({{< relref "docs/concepts/templates" >}}): change how the exported website looks.
 - [Rules]({{< relref "docs/concepts/rules" >}}): checks written as queries, run by `validate` at the merge gate.
+- [Signing]({{< relref "docs/concepts/signing" >}}): electronic signatures on records, and signed commits.
+- [Compliance responsibilities]({{< relref "docs/concepts/compliance-responsibilities" >}}): what stays with your organisation, with templates.
 - [Cookbook]({{< relref "docs/cookbook" >}}): recipes for common patterns, such as a glossary.
 - [Workflows]({{< relref "docs/workflows" >}}): the intended design-control lifecycle and its current release status.
 - [CLI reference]({{< relref "docs/cli" >}}): every command, its arguments and flags.

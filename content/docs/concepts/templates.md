@@ -49,6 +49,7 @@ lists every key Provenance adds, with the names conditions and formulas read.
 | `.Resolved` | `true` for an entity that exists. See [links](#links). |
 | `.LastChangedSHA`, `.Revisions` | The page's [git stamps](#layout), also given to the layout. |
 | `.Citations` | What the page cites, on the entity the page is about. See [Reference lists]({{< relref "docs/concepts/documents#reference-lists" >}}). |
+| `.Signatures` | The electronic signatures that count for its content. See [Signatures](#signatures). |
 | `.File` | The file the entity is written in: `.Path`, and `.Line`, where its ID is written. See [Importing data]({{< relref "docs/concepts/importing-data#in-templates" >}}). |
 
 A field the entity doesn't set is present and empty, so `{{with .rationale}}`
@@ -92,6 +93,25 @@ A link to an ID that no entity has still gives an entity, with `.Resolved`
 false and every field of its target type empty. A template written for
 resolved links renders it without special cases, and `link` marks it
 *unresolved*.
+
+### Signatures
+
+`.Signatures` is a list, newest first, of the
+[signatures]({{< relref "docs/concepts/signing" >}}) that count for the
+entity's content as it is:
+
+| Accessor | Value |
+| --- | --- |
+| `.Name` | The signer's name, as they signed |
+| `.Signer` | The signer's entity, for `link` |
+| `.Date`, `.Time` | When, in UTC |
+| `.Meaning`, `.Role` | What it means, and the role it was made in |
+| `.Entity` | The ID of the entity signed |
+| `.Entry`, `.Commit` | The hashes of the signature's file and of the commit it was made on |
+
+The built-in layout prints them on every page. A layout of your own should
+too: 21 CFR 11.50 asks for the name, the date and time, and the meaning
+wherever a signed record is shown.
 
 ### Headings
 
@@ -211,6 +231,8 @@ It receives:
 | `.LastChangedSHA` | The last commit that changed what this page shows, ending in `-dirty` when some of it is uncommitted. |
 | `.Revisions` | Every commit that changed what this page shows, newest first, each with `.SHA`, `.Short`, `.Date`, `.Author`, `.Subject` and `.Tags`. |
 | `.Citations` | What the page cites, as a type template receives it. Empty on the main page. |
+| `.Signatures` | The signatures of the entity the page is about, or of every entity on a type page. See [Signatures](#signatures). |
+| `.Founding` | The entry that founded the signature ledger: `.Entry`, its hash, `.Signer`, `.Name`. Nothing when there is no ledger. |
 | `.Page` | What kind of page it is: `entity`, `index` or `type`. |
 | `.Type` | The type the page is about: the entity's, a type page's, or a scoped main page's document's. Empty on the unscoped main page. |
 | `.Entity` | The ID of the entity the page is about. Empty on the unscoped main page and type pages. |

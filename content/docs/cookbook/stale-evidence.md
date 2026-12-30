@@ -1,6 +1,6 @@
 ---
 title: "Stale evidence"
-description: "Report evidence whose protocol changed after it ran, until it is run again or the change is justified, and protocols changed after their approval."
+description: "Report evidence whose protocol changed after it ran, until it is run again or the change is justified, and evidence run before its protocol was approved."
 ---
 
 Evidence shows that a test passed as the protocol stood when it ran. When
@@ -9,13 +9,15 @@ someone runs the test again or records why the change doesn't matter.
 This recipe makes that a rule at the merge gate, from the repository's own
 history, with no version numbers to keep:
 
-- A protocol records its approvals, each with a date.
+- A protocol is approved by [signature]({{< relref "docs/concepts/signing" >}}), dated by a timestamp.
 - Evidence records justifications, each with a date and a reason.
-- Four rules report:
+- Three rules report:
   - evidence run, or last justified, before its protocol changed;
-  - a protocol changed after its latest approval;
   - evidence run before its protocol's latest approval;
   - an execution date after the commit that recorded it.
+
+A protocol changed after its approval needs no rule here: the change leaves
+it unsigned, so its status is draft again.
 
 The [example repository](https://github.com/dynamatt/provenance-example)
 implements this recipe: see `schema/VerificationProtocol.yaml`,
@@ -24,19 +26,16 @@ EVD-0002 is left stale on purpose.
 
 ## The schema
 
-The protocol's approvals, and the latest of them:
+The protocol's approval, and the day of its latest signature:
 
 ```yaml
 # schema/VerificationProtocol.yaml (extract)
-- name: approvals
-  type: list
-  fields:
-    - {name: approver, type: string, required: true}
-    - {name: date, type: date, required: true}
-    - {name: meaning, type: string, required: true}
+- name: status
+  type: calculated
+  formula: 'IF(COUNT(signatures[meaning = "approved"].signer) >= 1, "approved", "draft")'
 - name: approved_on
   type: calculated
-  formula: "MAX(approvals[].date)"
+  formula: 'MAX(signatures[meaning = "approved"].date)'
 ```
 
 The evidence's justifications, and the day it last held, run or
@@ -54,9 +53,8 @@ justified:
   formula: "MAX(execution_date, justifications[].date)"
 ```
 
-An approval here is the record's own data, a row a person committed. It is
-not an electronic signature. When signatures come, a rule names
-`signatures` where it named `approvals`.
+A justification is the record's own data, a row a person committed; sign the
+evidence to approve it.
 
 ## The rules
 
@@ -80,24 +78,6 @@ where:
           - {field: fields, operator: equals, value: procedure}
           - {field: fields, operator: equals, value: steps}
       - {field: date, operator: greater_than, value_of: ^^current_as_of}
-```
-
-A protocol changed after its latest approval. Changing its `status` or its
-approvals is no change to what it tests:
-
-```yaml
-# rules/approval-current.yaml
-severity: error
-message: "the procedure or steps changed after the latest approval"
-from: VerificationProtocol
-where:
-  field: changes
-  where:
-    - {field: kind, operator: equals, value: changed}
-    - any_of:
-        - {field: fields, operator: equals, value: procedure}
-        - {field: fields, operator: equals, value: steps}
-    - {field: date, operator: greater_than, value_of: ^approved_on}
 ```
 
 Evidence run, and not justified since, before its protocol's latest
@@ -139,7 +119,6 @@ where:
 | To clear | Do |
 | --- | --- |
 | `evidence-current` | Run the test again and record the new `execution_date`, or add a justification dated on or after the protocol's change |
-| `approval-current` | Add an approval dated on or after the change |
 | `evidence-after-approval` | Run the test again after the approval, or justify the evidence after it |
 
 ## In CI

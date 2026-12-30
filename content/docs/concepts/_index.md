@@ -20,5 +20,7 @@ Read about [entities and links]({{< relref "docs/concepts/entities-and-links" >}
 [reviewing changes]({{< relref "docs/concepts/reviewing-changes" >}}),
 [templates]({{< relref "docs/concepts/templates" >}}),
 [styling the export]({{< relref "docs/concepts/styling" >}}),
+[signing]({{< relref "docs/concepts/signing" >}}),
+[compliance responsibilities]({{< relref "docs/concepts/compliance-responsibilities" >}}),
 [verifying a binary]({{< relref "docs/concepts/verifying-a-binary" >}}) and the
 role of [Git in the audit trail]({{< relref "docs/concepts/git-and-audit-trail" >}}).

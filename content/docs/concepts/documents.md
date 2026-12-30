@@ -253,6 +253,7 @@ A condition names a `field`, an `operator` and, for most operators, a
 | `greater_than`, `less_than` | is above, or below, the value. |
 | `greater_or_equal`, `less_or_equal` | is at least, or at most, the value. |
 | `not_in` | has none of a list of values, written `value: [a, b]`. This includes a field with no value at all. |
+| `matches`, `not_matches` | holds, or doesn't hold, text that fits a regular expression ([RE2](https://github.com/google/re2/wiki/Syntax)), anywhere in it unless `^` and `$` anchor it. `not_matches` includes a field with no value at all. |
 | `exists` | has at least one value. Takes no `value`. |
 | `missing` | has no value. Takes no `value`. |
 | `is_a` | Only on `type`: the entity is of the named type or a type [extending]({{< relref "docs/concepts/schema#extending-a-type" >}}) it. `value` names a declared type. |
@@ -291,11 +292,14 @@ where:
 | `id`, `type` | The entity's ID and its own type. `equals` compares the type exactly; `is_a` includes the types extending it. |
 | `code_blocks` | The entity's fenced code blocks, a list with one row per block (see [Other fenced blocks](#other-fenced-blocks)). |
 | `changes`, `last_changed` | The entity's changes in git (see [What changed when]({{< relref "docs/concepts/rules#what-changed-when" >}})). |
+| `signatures` | The electronic signatures that count for its content (see [Signing]({{< relref "docs/concepts/signing#approved-means-signed" >}})). |
 | `^execution_date` | Inside a sub-query (below), a field of the entity around it. `^^` reads two levels out. |
 
 [Built-in fields]({{< relref "docs/concepts/built-in-fields" >}}) lists every name Provenance gives an entity itself.
 
-`from: any` selects every entity type. A type in `from:` stands for itself
+`from: any` selects every entity type. `from: removed` selects entities that
+were signed and are gone, and `from: commits` the repository's commits: see
+[Signing]({{< relref "docs/concepts/signing" >}}). A type in `from:` stands for itself
 and every type
 [extending it]({{< relref "docs/concepts/schema#where-a-type-stands-for-its-subtypes" >}}).
 

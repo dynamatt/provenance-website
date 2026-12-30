@@ -8,7 +8,7 @@ An entity has two names:
 | | What it is | Who uses it |
 | --- | --- | --- |
 | **ID** | `REQ-0005`, written in the file's `id:` | People and links: `[[REQ-0005]]`, `implements: [REQ-0005]` |
-| **Identity** | Twelve hex digits, from the file's name | History, export stamps, `diff` and, later, signatures |
+| **Identity** | Twelve hex digits, from the file's name | History, export stamps, `diff` and [signatures]({{< relref "docs/concepts/signing" >}}) |
 
 Because history follows the identity, renaming an ID keeps the entity's
 revision history and leaves stale evidence stale. A link is compared as

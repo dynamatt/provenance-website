@@ -327,11 +327,35 @@ Some things to know:
   change it justifies. A squash merge leaves one commit, dated when it was
   merged: merge with a merge commit or rebase where rules compare dates.
 - **Dates are what the author's git wrote**, so a commit can be backdated.
-  Signatures, when they come, make who approved what, and when, verifiable.
+  A [signature]({{< relref "docs/concepts/signing" >}}) shows who approved
+  what, and when, with a date nobody in the project can choose.
 - **Rules reading history need every commit.** In a shallow clone, or
   outside a git repository, `validate` stops with exit 2. In CI, check out
   with `fetch-depth: 0`. A project whose rules never name `changes` or
   `last_changed` runs anywhere.
+
+### Signatures and commits
+
+Rules can read who signed what (`signatures`), signed records that are gone
+(`from: removed`) and the repository's commits (`from: commits`).
+[Signing]({{< relref "docs/concepts/signing" >}}) lists their fields. An
+agent's commit that doesn't name the model it used:
+
+```yaml
+# rules/commit-names-model.yaml
+severity: warning
+message: "an agent's commit that does not name its model, on a Co-Authored-By: line"
+from: commits
+where:
+  - {field: signer, where: {field: roles, operator: equals, value: automation}}
+  - {field: message, operator: not_matches, value: '(?m)^Co-Authored-By: Claude \S.*<noreply@anthropic\.com>$'}
+```
+
+A violation about a commit names the commit in place of a file:
+
+```text
+commit 3f1c0e5b7a9d: error [commit-signed] commit is not signed by an approved signer
+```
 
 ## Reports for tools
 
@@ -342,7 +366,7 @@ guaranteed:
 | Format | For |
 | --- | --- |
 | `text` | People. The default: one line per violation, as above. |
-| `json` | Scripts: `version`, `violations` (each with `rule`, `severity`, `message`, `entity`, `path`, `line`) and `summary` (`errors`, `warnings`, `rules_skipped`). |
+| `json` | Scripts: `version`, `violations` (each with `rule`, `severity`, `message`, `entity`, `path`, `line`, and `commit` in place of a path for one about a commit) and `summary` (`errors`, `warnings`, `rules_skipped`). |
 | `junit` | CI test reports. Every built-in check and every rule is a test case. An error fails its case; warnings are in its output, so they don't fail it. A rule that wasn't run is skipped. |
 | `sarif` | Code scanning: SARIF 2.1.0, with every check and rule described and each violation at its file and line. |
 
@@ -393,7 +417,7 @@ A report template receives:
 
 | Name | Holds |
 | --- | --- |
-| `.Violations` | Every violation, in the order the text report lists them, each with `.Rule`, `.Severity`, `.Message`, `.Path`, `.Line` and `.Entity`. |
+| `.Violations` | Every violation, in the order the text report lists them, each with `.Rule`, `.Severity`, `.Message`, `.Path`, `.Line`, `.Commit` and `.Entity`. |
 | `.Rules` | Every built-in check, then every rule file, so a report can list the ones that passed. Each has `.ID`, `.Severity`, `.Message`, `.Builtin`, `.Path` (the rule file), `.Query` (its text), `.Skipped` (why it wasn't run, or empty) and its own `.Violations`. |
 | `.Summary` | `.Errors`, `.Warnings` and `.RulesSkipped`. |
 | `.Component` | `.Code` and `.Name`. |
@@ -496,6 +520,7 @@ jobs:
       - name: Validate
         run: >-
           provenance validate --output text
+          --commits-from "${{ github.event.pull_request.head.sha || github.sha }}"
           --output sarif=validate.sarif
           --output pr-summary.md="$GITHUB_STEP_SUMMARY"
       - uses: github/codeql-action/upload-sarif@v4
@@ -503,6 +528,9 @@ jobs:
         with:
           sarif_file: validate.sarif
 ```
+
+`--commits-from` has rules on commits read the branch's own last commit,
+not the temporary merge GitHub checks out.
 
 Then, in the repository's *Settings › Rules › Rulesets* (or *Branches*),
 protect the main branch and require the `validate` status check to pass
@@ -535,8 +563,10 @@ validate:
 ## Stricter review for schema and rules
 
 A change to `schema/` or `rules/` changes what every entity is checked
-against, so it deserves stricter review than a change to content. That
-review is a git host setting, not something `validate` can enforce. On
+against, so it deserves stricter review than a change to content. Once a
+project [signs]({{< relref "docs/concepts/signing" >}}), `validate` reports
+such a change until someone with the configuration role approves it. You can
+ask for a review on the git host too. On
 GitHub and GitLab, name the reviewers in a `CODEOWNERS` file:
 
 ```text
