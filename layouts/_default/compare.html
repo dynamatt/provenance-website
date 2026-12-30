@@ -55,7 +55,7 @@
         <td class="mk mk-u">Not detailed publicly</td>
         <td class="mk mk-y">Compliant, user + timestamp</td>
         <td class="mk mk-y">Automated routing, timestamped</td>
-        <td class="mk mk-pl">Reauth + hash-bound tamper-evidence (planned)</td>
+        <td class="mk mk-y">Passphrase at each signing; bound to the content by hash, timestamped</td>
       </tr>
       <tr>
         <td>Regulator handoff</td>
@@ -139,14 +139,14 @@
         <td class="mk mk-y">Suspect links and review stamps from content fingerprints</td>
         <td class="mk mk-n">On the backlog</td>
         <td class="mk mk-y">Links pinned to a target's fingerprint fail when it changes</td>
-        <td class="mk mk-pl">Per-entity history from git; stale-evidence rules planned</td>
+        <td class="mk mk-y">Editing a signed record ends its approval; rules can flag stale evidence</td>
       </tr>
       <tr>
         <td>E-signatures (Part 11)</td>
         <td class="mk mk-n">None — a review stamp is a hash, without signer or time</td>
         <td class="mk mk-n">None — approval is free-text metadata</td>
         <td class="mk mk-u">None documented</td>
-        <td class="mk mk-pl">Signature ledger in the repository, with re-authentication (planned)</td>
+        <td class="mk mk-y">Signatures kept in the repository; passphrase at each signing</td>
       </tr>
       <tr>
         <td>Code and test traceability</td>
@@ -174,11 +174,84 @@
         <td class="mk mk-u">Not documented</td>
         <td class="mk mk-y">Git changelog matched by stable machine IDs</td>
         <td class="mk mk-u">Not documented</td>
-        <td class="mk mk-p">Per-page revision history; semantic diff planned</td>
+        <td class="mk mk-y">Compares records field by field and word by word</td>
       </tr>
     </table>
   </div>
   <p style="margin: 14px 0 0; font-size: 13px; color: var(--muted-2); max-width: 900px;">Open-source cells reflect each project's own documentation as of October 2026: <a href="https://doorstop.readthedocs.io/en/latest/" class="link-muted">Doorstop&nbsp;3.2</a>, <a href="https://strictdoc.readthedocs.io/en/latest/latest/docs/strictdoc_01_user_guide.html" class="link-muted">StrictDoc&nbsp;0.30</a>, <a href="https://sphinx-needs.readthedocs.io/en/latest/" class="link-muted">Sphinx-Needs&nbsp;9.1</a>.</p>
+</div>
+
+<!-- MODELING LANGUAGES -->
+<div class="sec stack" id="sysml" style="padding-bottom: 32px; gap: 16px; max-width: 820px;">
+  <span class="mono eyebrow">Compared to modeling languages</span>
+  <h2 class="display" style="font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2;">SysML describes the device. Provenance keeps the record of its design.</h2>
+  <p class="lede">SysML is a language for modeling a system: its requirements, structure, and behavior, and how they are analyzed and verified. Provenance is a tool for the design history file: which records exist, whether they are complete and linked, and who approved them. They overlap at requirements and traceability, and a team can use both.</p>
+</div>
+
+<div class="sec" style="padding-bottom: 32px;">
+  <div class="hscroll" style="border: 1px solid var(--border); border-radius: 6px; background: var(--paper-raised);">
+    <table class="compare-table" style="min-width: 760px; table-layout: fixed;">
+      <tr>
+        <th>Question</th>
+        <th style="width: 41%;">SysML v2</th>
+        <th style="width: 41%;">Provenance</th>
+      </tr>
+      <tr>
+        <td>What is it?</td>
+        <td>An open standard language; you choose a modeling tool that supports it</td>
+        <td>One program that checks, exports, and signs plain-text records in git</td>
+      </tr>
+      <tr>
+        <td>What does it answer?</td>
+        <td>What is the system made of, how does it behave, and does the design meet its limits?</td>
+        <td>Is every record complete, linked, and approved, by whom, and is that approval still current?</td>
+      </tr>
+      <tr>
+        <td>What is a requirement?</td>
+        <td>A model element: text, the part it applies to, and constraints that can be evaluated</td>
+        <td>A Markdown file: text, and the fields your project's schema asks for</td>
+      </tr>
+      <tr>
+        <td>Who defines the types and links?</td>
+        <td>The language, including satisfy and verify; you specialize them</td>
+        <td>Your project; user needs, risks, and evidence are types you define or take from a starter</td>
+      </tr>
+      <tr>
+        <td>Structure, behavior, and simulation?</td>
+        <td>Yes, this is its strength: parts, interfaces, states, actions, and analysis cases</td>
+        <td>No; diagrams are images in a record, and calculated fields cover simple arithmetic</td>
+      </tr>
+      <tr>
+        <td>What stops an incomplete change?</td>
+        <td>Depends on the tool and process around the model</td>
+        <td>Your project's rules, which can block the merge</td>
+      </tr>
+      <tr>
+        <td>How is approval recorded?</td>
+        <td>The standard library has a status and an owner; signing is left to the tool</td>
+        <td>A signature on the record's exact content, with signer, meaning, and time</td>
+      </tr>
+      <tr>
+        <td>Who can read it?</td>
+        <td>People who know the notation, usually in a modeling tool</td>
+        <td>Anyone, as an offline website</td>
+      </tr>
+    </table>
+  </div>
+  <p style="margin: 14px 0 0; font-size: 13px; color: var(--muted-2); max-width: 900px;">Based on SysML 2.0, published by the Object Management Group in September 2025: <a href="https://www.omg.org/spec/SysML" class="link-muted">the specification</a> and <a href="https://github.com/Systems-Modeling/SysML-v2-Release" class="link-muted">its standard libraries</a>. Tools built on SysML may add checks, approvals, and signatures of their own. UML and AADL are modeling languages too, and the same distinction applies.</p>
+</div>
+
+<div class="sec" style="padding-bottom: 64px;">
+  <div class="stack" style="gap: 20px; max-width: 900px;">
+    <h3 class="display" style="font-size: 20px; margin: 0;">Using them together</h3>
+    <ol class="flow">
+      <li><strong>Model in SysML</strong><span>Architecture, interfaces, and behavior, where the system is complex enough to need it.</span></li>
+      <li><strong>Export the diagram</strong><span>Save it as an image in the repository. SysML v2 text files can be kept there too.</span></li>
+      <li><strong>Show it in a record</strong><span>A design output in Provenance shows the image and links to its requirements and risks.</span></li>
+      <li><strong>Sign the record</strong><span>The signature covers the image, so changing the diagram means approving again.</span></li>
+    </ol>
+    <p class="body-text">Provenance does not read SysML models: it doesn't check a record against the model, so exporting an updated diagram is up to you. If a few block diagrams explain your device, you may not need SysML at all.</p>
+  </div>
 </div>
 
 <!-- SYNTHESIS -->
